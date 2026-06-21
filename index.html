@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindfulStudy</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuentes de alta fidelidad visual -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#EAE8FC] text-[#2D33B3] font-['Plus_Jakarta_Sans',sans-serif] min-h-screen flex flex-col justify-between">
+
+    <!-- PANTALLA 1: BIENVENIDA -->
+    <section id="view-welcome" class="view-section flex-1 flex flex-col justify-center items-center bg-[#070140] text-white p-6 text-center relative overflow-hidden">
+        <div class="stars-container absolute inset-0 pointer-events-none opacity-60">
+            <div class="star top-[15%] left-[20%]"></div>
+            <div class="star top-[25%] left-[45%]"></div>
+            <div class="star top-[10%] left-[70%]"></div>
+            <div class="star top-[40%] left-[30%]"></div>
+            <div class="star top-[55%] left-[65%]"></div>
+            <div class="star top-[70%] left-[25%]"></div>
+        </div>
+
+        <h1 class="text-7xl md:text-8xl font-['Playfair_Display',serif] text-[#A699FF] z-10 select-none tracking-tight">
+            Mindfulstudy
+        </h1>
+        
+        <div class="mt-16 flex space-x-6 z-10">
+            <button onclick="switchView('checkin')" class="border-2 border-[#3726E8] bg-[#070140] text-white font-semibold px-8 py-3 rounded-full uppercase tracking-wider text-sm transition hover:bg-[#120B66]">
+                Iniciar Sesión
+            </button>
+            <button onclick="switchView('checkin')" class="bg-[#3D40FF] text-white font-semibold px-8 py-3 rounded-full uppercase tracking-wider text-sm transition hover:bg-[#2B2ED4] shadow-lg shadow-blue-900/30">
+                Registrarse
+            </button>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: CHECK-IN EMOCIONAL -->
+    <section id="view-checkin" class="view-section hidden flex-1 flex flex-col justify-center items-center p-6 text-center max-w-3xl mx-auto w-full">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-black mb-2">
+            ¿Cómo te sientes en este momento?
+        </h2>
+        <p class="text-lg text-slate-600 mb-12">El algoritmo adaptativo preparará el entorno según tu estado psicopedagógico.</p>
+        
+        <form id="metrics-form" onsubmit="goToMethods(event)" class="w-full flex flex-col items-center">
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 text-left mb-12">
+                <!-- Calma / Satisfacción -->
+                <div class="flex items-center justify-between bg-white/40 p-4 rounded-2xl border border-indigo-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 block">Satisfacción</span>
+                        <span class="text-6xl">😊</span>
+                    </div>
+                    <div class="flex space-x-3 text-xl font-bold text-black">
+                        <label class="cursor-pointer"><input type="radio" name="metric_satisfaction" value="1" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_satisfaction" value="2" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_satisfaction" value="3" checked class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_satisfaction" value="4" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_satisfaction" value="5" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">5</span></label>
+                    </div>
+                </div>
+
+                <!-- Ansiedad -->
+                <div class="flex items-center justify-between bg-white/40 p-4 rounded-2xl border border-indigo-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 block">Ansiedad</span>
+                        <span class="text-6xl">😟</span>
+                    </div>
+                    <div class="flex space-x-3 text-xl font-bold text-black">
+                        <label class="cursor-pointer"><input type="radio" name="metric_anxiety" value="1" checked class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_anxiety" value="2" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_anxiety" value="3" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_anxiety" value="4" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_anxiety" value="5" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">5</span></label>
+                    </div>
+                </div>
+
+                <!-- Frustración -->
+                <div class="flex items-center justify-between bg-white/40 p-4 rounded-2xl border border-indigo-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 block">Frustración</span>
+                        <span class="text-6xl">😡</span>
+                    </div>
+                    <div class="flex space-x-3 text-xl font-bold text-black">
+                        <label class="cursor-pointer"><input type="radio" name="metric_frustration" value="1" checked class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_frustration" value="2" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_frustration" value="3" checked class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_frustration" value="4" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_frustration" value="5" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">5</span></label>
+                    </div>
+                </div>
+
+                <!-- Energía -->
+                <div class="flex items-center justify-between bg-white/40 p-4 rounded-2xl border border-indigo-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 block">Energía</span>
+                        <span class="text-6xl">😔</span>
+                    </div>
+                    <div class="flex space-x-3 text-xl font-bold text-black">
+                        <label class="cursor-pointer"><input type="radio" name="metric_energy" value="1" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_energy" value="2" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_energy" value="3" checked class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_energy" value="4" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="metric_energy" value="5" class="hidden peer"><span class="peer-checked:text-[#3D40FF] hover:text-[#3D40FF]">5</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="bg-[#4E4BFF] hover:bg-[#322FFF] text-white text-lg font-bold py-3 px-12 rounded-full border border-black shadow-md transition">
+                Siguiente
+            </button>
+        </form>
+    </section>
+
+    <!-- PANTALLA 3: MODO ZEN / RECOMENDACIÓN HÍBRIDA Y TEMPORIZADOR -->
+    <section id="view-feedback" class="view-section hidden flex-1 flex flex-col justify-center items-center p-6 text-center max-w-xl mx-auto w-full">
+        <div class="bg-slate-800 rounded-3xl p-8 shadow-2xl border border-slate-700 w-full">
+            
+            <!-- CONTENEDOR DE RECOMENDACIÓN DE LA IA -->
+            <div id="recommendation-panel" class="mb-8 bg-slate-900/60 p-5 rounded-2xl border border-indigo-500/30">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-400 block mb-2">💡 Recomendación de la IA</span>
+                <h3 id="feedback-strategy-name" class="text-xl font-extrabold text-white mb-3">Calculando método óptimo...</h3>
+                <p id="feedback-instruction-text" class="text-slate-300 text-sm leading-relaxed mb-6">
+                    Analizando tus emociones para diseñar la mejor sesión...
+                </p>
+                
+                <div id="decision-buttons" class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="acceptRecommendation()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-lg shadow-indigo-600/20">
+                        Aceptar y Comenzar
+                    </button>
+                    <button onclick="showAlternativeMethods()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold py-3 px-6 rounded-xl text-sm transition-all">
+                        Elegir otro método
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL DE SELECCIÓN MANUAL ALTERNATIVA -->
+            <div id="alternative-methods-panel" class="hidden mb-8 bg-slate-900/40 p-5 rounded-2xl border border-slate-700 text-left">
+                <label class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-3">Selecciona tu método preferido:</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <button onclick="selectManualMethod('Pomodoro Tradicional', 25, 5)" class="bg-slate-800 hover:bg-slate-700 text-white p-3 rounded-xl text-xs font-semibold border border-slate-600 text-center transition-all">
+                        ⏱️ Pomodoro (25 min)
+                    </button>
+                    <button onclick="selectManualMethod('Método Feynman', 40, 10)" class="bg-slate-800 hover:bg-slate-700 text-white p-3 rounded-xl text-xs font-semibold border border-slate-600 text-center transition-all">
+                        🧠 Feynman (4 etapas × 10 min)
+                    </button>
+                    <button onclick="selectManualMethod('Método de Cornell', 0, 5)" class="bg-slate-800 hover:bg-slate-700 text-white p-3 rounded-xl text-xs font-semibold border border-slate-600 text-center transition-all">
+                        📋 Método Cornell (Guiado)
+                    </button>
+                    <button onclick="selectManualMethod('Bloque Corto (Micro-Metas)', 15, 5)" class="bg-slate-800 hover:bg-slate-700 text-white p-3 rounded-xl text-xs font-semibold border border-slate-600 text-center transition-all">
+                        🎯 Micro-Metas (15 min)
+                    </button>
+                    <button onclick="showCustomTimeInputs()" class="sm:col-span-2 bg-indigo-950/40 hover:bg-indigo-900/50 text-indigo-300 p-3 rounded-xl text-xs font-bold border border-indigo-500/40 text-center transition-all">
+                        ⚙️ Configurar Tiempo Personalizado
+                    </button>
+                </div>
+
+                <!-- SUB-PANEL DINÁMICO: CONFIGURACIÓN PROPIA -->
+                <div id="custom-duration-adjuster" class="hidden border-t border-slate-700/60 pt-4 mt-2">
+                    <div class="flex gap-4 mb-4 text-xs font-semibold text-slate-300">
+                        <div class="flex-1 flex flex-col gap-1.5">
+                            <label for="manual-study-input">Minutos de Enfoque:</label>
+                            <input type="number" id="manual-study-input" min="1" max="180" value="25" class="w-full bg-slate-800 text-white border border-slate-600 rounded-lg p-2 text-center focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div class="flex-1 flex flex-col gap-1.5">
+                            <label for="manual-rest-input">Minutos de Descanso:</label>
+                            <input type="number" id="manual-rest-input" min="1" max="60" value="5" class="w-full bg-slate-800 text-white border border-slate-600 rounded-lg p-2 text-center focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <button onclick="submitCustomDurations()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 rounded-xl text-xs transition-all">
+                        Confirmar e Iniciar Cronómetro
+                    </button>
+                </div>
+            </div>
+
+            <!-- CUADRO INTERACTIVO DEL TEMPORIZADOR Y SECCIONES MÉTODOS -->
+            <div id="timer-wrapper" class="hidden opacity-40 pointer-events-none transition-all duration-300 flex flex-col items-center">
+                
+                <!-- SUB-PANEL EXCLUSIVO PASOS FEYNMAN -->
+                <div id="feynman-steps-container" class="hidden w-full bg-indigo-950/50 border border-indigo-500/20 rounded-2xl p-4 mb-4 text-left">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="feynman-step-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Paso 1 de 4</span>
+                        <div class="flex gap-1">
+                            <span id="dot-f1" class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                            <span id="dot-f2" class="w-2 h-2 rounded-full bg-slate-600"></span>
+                            <span id="dot-f3" class="w-2 h-2 rounded-full bg-slate-600"></span>
+                            <span id="dot-f4" class="w-2 h-2 rounded-full bg-slate-600"></span>
+                        </div>
+                    </div>
+                    <h4 id="feynman-step-title" class="text-white text-sm font-bold mb-1">Elige el tema</h4>
+                    <p id="feynman-step-desc" class="text-slate-300 text-xs leading-relaxed">Escribe el concepto o la idea que deseas aprender en la parte superior de una hoja de papel o un documento.</p>
+                </div>
+
+                <!-- SUB-PANEL EXCLUSIVO INTERACTIVO DEL MÉTODO CORNELL -->
+                <div id="cornell-container" class="hidden w-full bg-slate-900 border border-slate-700 rounded-2xl p-5 mb-5 text-left flex flex-col gap-3">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                        <span id="cornell-step-badge" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Sección Activa: Encabezado</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Fase Manual</span>
+                    </div>
+                    
+                    <!-- Simulación de la Hoja de Cornell Estilizada -->
+                    <div class="w-full bg-white rounded-xl p-3 text-slate-800 font-sans shadow-inner flex flex-col gap-2 min-h-[220px]">
+                        <!-- 1. Encabezado -->
+                        <div id="cornell-view-header" class="w-full border-2 border-dashed border-indigo-400 bg-indigo-50/70 p-2 rounded text-center transition-all">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 block">📐 Encabezado</span>
+                            <p class="text-[11px] text-slate-600 mt-1">Usa la franja superior para anotar el título de la clase, el tema y la fecha actual de estudio.</p>
+                        </div>
+
+                        <!-- Bloque Medio (Claves + Notas) -->
+                        <div class="grid grid-cols-3 gap-2 flex-1">
+                            <!-- 2. Ideas y Palabras Clave (Izquierda 1/3) -->
+                            <div id="cornell-view-keywords" class="col-span-1 border-2 border-dashed border-slate-300 bg-slate-50 p-2 rounded flex flex-col justify-center items-center text-center opacity-40 transition-all">
+                                <span class="text-[10px] font-bold uppercase tracking-tight text-slate-700 block">💡 Ideas / Claves</span>
+                                <p class="text-[9px] text-slate-500 mt-0.5 leading-tight">Extrae conceptos principales o preguntas de autoevaluación.</p>
+                            </div>
+                            <!-- 3. Notas Principales (Derecha 2/3) -->
+                            <div id="cornell-view-notes" class="col-span-2 border-2 border-dashed border-slate-300 bg-slate-50 p-2 rounded flex flex-col justify-center items-center text-center opacity-40 transition-all">
+                                <span class="text-[10px] font-bold uppercase tracking-tight text-slate-700 block">📝 Columna de Notas</span>
+                                <p class="text-[9px] text-slate-500 mt-0.5 leading-tight">Escribe tus apuntes principales y diagramas de forma extensa.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Resumen Inferior -->
+                        <div id="cornell-view-summary" class="w-full border-2 border-dashed border-slate-300 bg-slate-50 p-2 rounded text-center opacity-40 transition-all">
+                            <span class="text-[10px] font-bold uppercase tracking-tight text-slate-700 block">🎯 Bloque de Resumen</span>
+                            <p class="text-[9px] text-slate-500 mt-0.5 leading-tight">Espacio a lo ancho de toda la hoja para escribir una síntesis general con tus palabras.</p>
+                        </div>
+                    </div>
+
+                    <!-- Botón exclusivo para progresar manualmente en Cornell -->
+                    <button onclick="nextCornellStep()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-md mt-1">
+                        Siguiente Sección →
+                    </button>
+                </div>
+
+                <!-- CONTENEDOR RELOJ ESTÁNDAR -->
+                <div id="standard-timer-panel" class="w-full bg-[#070140] text-white p-8 rounded-2xl border border-indigo-900/40 mb-6">
+                    <span id="timer-status" class="text-xs uppercase font-bold tracking-widest text-emerald-400 mb-2 block">Bloque de Enfoque Activo</span>
+                    <span id="active-method-badge" class="inline-block bg-slate-800 text-slate-400 text-[11px] font-bold px-3 py-1 rounded-full mb-3 border border-slate-700"></span>
+                    <div id="timer-display" class="text-6xl font-mono font-bold tracking-tight text-white my-2">00:00</div>
+                </div>
+                
+                <div id="timer-controls" class="flex space-x-4 mb-6">
+                    <button id="btn-timer-toggle" onclick="toggleTimer()" class="bg-[#3D40FF] hover:bg-blue-700 text-white font-bold px-8 py-2.5 rounded-full text-sm transition">
+                        Pausar
+                    </button>
+                    <button onclick="resetCurrentTimer()" class="bg-white/10 hover:bg-white/20 text-slate-300 font-medium px-6 py-2.5 rounded-full text-sm transition">
+                        Reiniciar
+                    </button>
+                </div>
+
+                <button onclick="abortSession()" class="text-sm font-bold underline text-rose-400 hover:text-rose-300 transition-all">
+                    Salir y reiniciar sesión
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
